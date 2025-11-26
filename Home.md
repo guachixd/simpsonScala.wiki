@@ -1,5 +1,5 @@
 ```markdown
-# Método de Simpson 1/3
+## Método de Simpson 1/3
 
 ## Fórmula
 
