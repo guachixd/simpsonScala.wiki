@@ -1,11 +1,15 @@
-```markdown
-# Método de Simpson 1/3
+Aqui tienes tu documentacion lista para copiar y pegar en la Wiki, con mejor formato, codigos en recuadros y todo limpio. Mantengo tu estilo chill y sin tildes.
 
-## Fórmula
+---
+
+`````markdown
+# Metodo de Simpson 1/3
+
+## Formula
 
 ∫ᵇₐ f(x)dx ≅ (b - a) × [f(a) + 4f(x̄) + f(b)] / 6
 
-Esta es una forma transcrita de la fórmula usada en el programa y sus cálculos correspondientes.
+Esta es una forma transcrita de la formula usada en el programa y sus calculos correspondientes.
 
 **Donde:** x̄ = (a + b) / 2
 
@@ -13,46 +17,67 @@ Esta es una forma transcrita de la fórmula usada en el programa y sus cálculos
 
 ## Funciones de Orden Superior
 
-Una **función de orden superior** es una función que recibe otra función como parámetro o retorna una función.
+Una **funcion de orden superior** es una funcion que recibe otra funcion como parametro o retorna una funcion.
 
-La función `integracion` es una función de orden superior, porque recibe la función matemática `f` como parámetro:
+La funcion `integracion` es una funcion de orden superior porque recibe la funcion matematica `f` como parametro:
 
+---
+
+### Funcion `integracion`
+
+````markdown
 ```scala
 def integracion(f: Double => Double, a: Double, b: Double): Double = {
   val xBarra = (a + b) / 2.0
   (b - a) * (f(a) + 4 * f(xBarra) + f(b)) / 6.0
 }
-```
+`````
 
-> **Nota:** Esta función es aplicable a cada una de las integrales
+`````
 
 ---
 
-## Función de Error
+## Funcion de Error
 
-La función de error calcula qué tan precisa es tu aproximación midiendo la diferencia entre el valor esperado y el valor que obtuviste con el método de Simpson. Simplemente resta ambos valores y toma el valor absoluto para que siempre sea positivo, sin importar si te pasaste o te quedaste corto. 
+La funcion de error calcula que tan precisa es tu aproximacion midiendo la diferencia entre el valor esperado y el valor obtenido con el metodo de Simpson. Solo resta ambos valores y usa valor absoluto para evitar negativos.
 
-**Ejemplo:** Si el valor esperado es 7.33 y tu resultado es 7.35, el error sería 0.02, lo que indica que tu aproximación fue bastante buena porque el error es pequeño.
+**Ejemplo:**  
+Si el valor esperado es **7.33** y tu resultado es **7.35**, el error es **0.02** → aproximacion bastante buena.
 
+---
+
+### Funcion `calcularError`
+
+````markdown
 ```scala
 def calcularError(valorEsperado: Double, valorObtenido: Double): Double = {
   Math.abs(valorEsperado - valorObtenido)
 }
 ```
+`````
 
 ---
 
 ## Ejemplo de Uso
 
+````markdown
 ```scala
 val f5 = (x: Double) => Math.exp(x)
 val resultado5 = integracion(f5, 0, 1)
 val error5 = calcularError(1.71828, resultado5)
 ```
+````
 
-Este ejemplo calcula la integral de la función exponencial **eˣ** desde 0 hasta 1. Primero define la función `f5` como una lambda que usa `Math.exp(x)` para calcular eˣ, luego llama a `integracion` con esta función y los límites 0 y 1 para obtener el resultado aproximado, y finalmente calcula el error comparando el resultado obtenido con el valor esperado 1.71828. Las variables `resultado5` y `error5` almacenan la aproximación y su precisión respectivamente.
+Este ejemplo calcula la integral de **e^x** desde 0 hasta 1.
+`resultado5` guarda la aproximacion y `error5` su precision.
 
 ---
 
 **Por:** Danny Guachisaca
+
+```
+
+---
+
+Si quieres puedo armarte la pagina con secciones colapsables, estilos mas pro o agregar ejemplos extra.
 ```
