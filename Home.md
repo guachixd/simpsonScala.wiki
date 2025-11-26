@@ -1,66 +1,58 @@
--- Metodo de Simpson 1/3
--- Formula
+```markdown
+# Método de Simpson 1/3
 
-El metodo aproxima la integral definida mediante:
+## Fórmula
 
-∫ᵇₐ f(x) dx ≈ (b - a) * (f(a) + 4 * f((a + b) / 2) + f(b)) / 6
+∫ᵇₐ f(x)dx ≅ (b - a) × [f(a) + 4f(x̄) + f(b)] / 6
 
-Esta es la formula que usa el programa.
+Esta es una forma transcrita de la fórmula usada en el programa y sus cálculos correspondientes.
 
--- Funcion de Orden Superior
+**Donde:** x̄ = (a + b) / 2
 
-La funcion principal integracion es de orden superior porque recibe otra funcion como parametro:
+---
 
+## Funciones de Orden Superior
+
+Una **función de orden superior** es una función que recibe otra función como parámetro o retorna una función.
+
+La función `integracion` es una función de orden superior, porque recibe la función matemática `f` como parámetro:
+
+```scala
 def integracion(f: Double => Double, a: Double, b: Double): Double = {
   val xBarra = (a + b) / 2.0
   (b - a) * (f(a) + 4 * f(xBarra) + f(b)) / 6.0
 }
+```
 
--- Funcion de Error
+> **Nota:** Esta función es aplicable a cada una de las integrales
 
-Se usa para medir la diferencia entre el valor exacto y la aproximacion:
+---
 
+## Función de Error
+
+La función de error calcula qué tan precisa es tu aproximación midiendo la diferencia entre el valor esperado y el valor que obtuviste con el método de Simpson. Simplemente resta ambos valores y toma el valor absoluto para que siempre sea positivo, sin importar si te pasaste o te quedaste corto. 
+
+**Ejemplo:** Si el valor esperado es 7.33 y tu resultado es 7.35, el error sería 0.02, lo que indica que tu aproximación fue bastante buena porque el error es pequeño.
+
+```scala
 def calcularError(valorEsperado: Double, valorObtenido: Double): Double = {
   Math.abs(valorEsperado - valorObtenido)
 }
+```
 
--- Funciones a integrar
+---
 
-El programa integra las siguientes funciones:
+## Ejemplo de Uso
 
-f1(x) = -x*x + 8*x - 12
-f2(x) = 3*x*x
-f3(x) = x + 2*x*x - x*x*x + 5*x*x*x*x
-f4(x) = (2*x + 1) / (x*x + x)
-f5(x) = e^x
-f6(x) = 1 / sqrt(x - 1)
-f7(x) = 1 / (1 + x*x)
+```scala
+val f5 = (x: Double) => Math.exp(x)
+val resultado5 = integracion(f5, 0, 1)
+val error5 = calcularError(1.71828, resultado5)
+```
 
+Este ejemplo calcula la integral de la función exponencial **eˣ** desde 0 hasta 1. Primero define la función `f5` como una lambda que usa `Math.exp(x)` para calcular eˣ, luego llama a `integracion` con esta función y los límites 0 y 1 para obtener el resultado aproximado, y finalmente calcula el error comparando el resultado obtenido con el valor esperado 1.71828. Las variables `resultado5` y `error5` almacenan la aproximación y su precisión respectivamente.
 
-Todas implementadas como funciones anonimas en formato:
+---
 
-val fN: Double => Double = x => ...
-
--- Ejemplo de uso
-
-Ejemplo tomado directamente del programa:
-
-val f5: Double => Double = x => Math.exp(x)
-val o5 = integracion(f5, 0, 1)
-val error5 = calcularError(Math.E - 1, o5)
-
--- Flujo del programa
-
-El programa:
-
-declara todas las funciones f1 ... f7
-
-integra cada una con integracion
-
-calcula su error con calcularError
-
-imprime los resultados
-
--- Autor
-
-Danny Guachisaca
+**Por:** Danny Guachisaca
+```
