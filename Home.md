@@ -1,7 +1,6 @@
-```markdown
-METODO DE SIMPSNO 1/3
+# Método de Simpson 1/3
 
-FORMULA
+## Fórmula
 
 ∫ᵇₐ f(x)dx ≅ (b - a) × [f(a) + 4f(x̄) + f(b)] / 6
 
@@ -11,12 +10,12 @@ Esta es una forma transcrita de la fórmula usada en el programa y sus cálculos
 
 ---
 
-FUNCIONES DE ORDEN SUPERIOR 
+## Funciones de Orden Superior
 
 Una **función de orden superior** es una función que recibe otra función como parámetro o retorna una función.
 
 La función `integracion` es una función de orden superior, porque recibe la función matemática `f` como parámetro:
-
+```scala
 def integracion(f: Double => Double, a: Double, b: Double): Double = {
   val xBarra = (a + b) / 2.0
   (b - a) * (f(a) + 4 * f(xBarra) + f(b)) / 6.0
@@ -32,7 +31,6 @@ def integracion(f: Double => Double, a: Double, b: Double): Double = {
 La función de error calcula qué tan precisa es tu aproximación midiendo la diferencia entre el valor esperado y el valor que obtuviste con el método de Simpson. Simplemente resta ambos valores y toma el valor absoluto para que siempre sea positivo, sin importar si te pasaste o te quedaste corto. 
 
 **Ejemplo:** Si el valor esperado es 7.33 y tu resultado es 7.35, el error sería 0.02, lo que indica que tu aproximación fue bastante buena porque el error es pequeño.
-
 ```scala
 def calcularError(valorEsperado: Double, valorObtenido: Double): Double = {
   Math.abs(valorEsperado - valorObtenido)
@@ -42,7 +40,6 @@ def calcularError(valorEsperado: Double, valorObtenido: Double): Double = {
 ---
 
 ## Ejemplo de Uso
-
 ```scala
 val f5 = (x: Double) => Math.exp(x)
 val resultado5 = integracion(f5, 0, 1)
@@ -54,4 +51,3 @@ Este ejemplo calcula la integral de la función exponencial **eˣ** desde 0 hast
 ---
 
 **Por:** Danny Guachisaca
-```
