@@ -1,7 +1,7 @@
 ```markdown
-#  Método de Simpson 1/3
+# Método de Simpson 1/3
 
-##  Fórmula
+## Fórmula
 
 ∫ᵇₐ f(x)dx ≅ (b - a) × [f(a) + 4f(x̄) + f(b)] / 6
 
@@ -11,7 +11,7 @@ Esta es una forma transcrita de la fórmula usada en el programa y sus cálculos
 
 ---
 
-##  Funciones de Orden Superior
+## Funciones de Orden Superior
 
 Una **función de orden superior** es una función que recibe otra función como parámetro o retorna una función.
 
@@ -28,7 +28,7 @@ def integracion(f: Double => Double, a: Double, b: Double): Double = {
 
 ---
 
-##  Función de Error
+## Función de Error
 
 La función de error calcula qué tan precisa es tu aproximación midiendo la diferencia entre el valor esperado y el valor que obtuviste con el método de Simpson. Simplemente resta ambos valores y toma el valor absoluto para que siempre sea positivo, sin importar si te pasaste o te quedaste corto. 
 
@@ -42,7 +42,7 @@ def calcularError(valorEsperado: Double, valorObtenido: Double): Double = {
 
 ---
 
-##  Ejemplo de Uso
+## Ejemplo de Uso
 
 ```scala
 val f5 = (x: Double) => Math.exp(x)
@@ -51,4 +51,8 @@ val error5 = calcularError(1.71828, resultado5)
 ```
 
 Este ejemplo calcula la integral de la función exponencial **eˣ** desde 0 hasta 1. Primero define la función `f5` como una lambda que usa `Math.exp(x)` para calcular eˣ, luego llama a `integracion` con esta función y los límites 0 y 1 para obtener el resultado aproximado, y finalmente calcula el error comparando el resultado obtenido con el valor esperado 1.71828. Las variables `resultado5` y `error5` almacenan la aproximación y su precisión respectivamente.
+
+---
+
+**Por:** Danny Guachisaca
 ```
