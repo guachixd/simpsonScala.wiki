@@ -20,7 +20,7 @@ La función `integracion` es una función de orden superior, porque recibe la fu
 ```scala
 def integracion(f: Double => Double, a: Double, b: Double): Double = {
   val xBarra = (a + b) / 2.0
-  (b - a) * (f(a) + 4 * f(xBarra) + f(b)) / 6.0
+  (b - a) * (f(a) + 4 * f(m) + f(b)) / 6.0
 }
 ```
 
