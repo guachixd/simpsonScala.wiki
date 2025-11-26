@@ -1,7 +1,7 @@
 ```markdown
-# Método de Simpson 1/3
+METODO DE SIMPSNO 1/3
 
-## Fórmula
+FORMULA
 
 ∫ᵇₐ f(x)dx ≅ (b - a) × [f(a) + 4f(x̄) + f(b)] / 6
 
@@ -11,7 +11,7 @@ Esta es una forma transcrita de la fórmula usada en el programa y sus cálculos
 
 ---
 
-## Funciones de Orden Superior
+FUNCIONES DE ORDEN SUPERIOR 
 
 Una **función de orden superior** es una función que recibe otra función como parámetro o retorna una función.
 
